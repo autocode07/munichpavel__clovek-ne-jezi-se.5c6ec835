@@ -188,14 +188,6 @@ class Game:
     def is_winner(self, symbol):
         return self.board.homes[symbol] == PIECES_PER_PLAYER * [symbol]
 
-    def initialize_board(self):
-        self.board = Board(self.section_length, self.player_symbols)
-        self.board.initialize()
-        # Initialize array representations
-        self.initialize_waiting_count_array()
-        self.initialize_spaces_array()
-        self.initialize_homes_array()
-
     def get_player(self, symbol):
         idx = np.argmax(np.array(self.player_symbols) == symbol)
         return self.players[idx]
@@ -238,9 +230,6 @@ class Game:
             for symbol in self.board.spaces
         ]
         self._spaces_array = np.array(res)
-
-    def get_spaces_array(self):
-        return self._spaces_array
 
     def set_space_array(self, symbol, position):
         self.board.spaces[position] = symbol
@@ -327,12 +316,6 @@ class Game:
             return self._get_home_advance_starts(symbol)
         else:  # return_to_waiting
             return self._get_return_to_waiting_starts(symbol)
-
-    def _get_leave_waiting_starts(self, symbol):
-        return [None]
-
-    def _get_space_advance_starts(self, symbol):
-        return self.get_symbol_space_array(symbol)
 
     def _get_space_to_home_starts(self, symbol):
         return self.get_symbol_space_array(symbol)
@@ -451,35 +434,6 @@ class Game:
         """
         return self._leave_waiting_is_valid(move.symbol, move.roll)
 
-    def _leave_waiting_is_valid(self, symbol, roll):
-        """
-        Parameters
-        ----------
-        symbol : string
-        roll : int
-
-        Returns
-        -------
-         : Boolean
-        """
-        private_symbol = self.board.get_private_symbol(symbol)
-        res = []
-        # Check if a maximum rolled (usually 6)
-        res.append(roll == NR_OF_DICE_FACES)
-
-        # Check if still symbol pieces in waiting area
-        if self._waiting_count[private_symbol] > 0:
-            res.append(True)
-        else:
-            res.append(False)
-
-        # Check if symbol's start position is occupied by own piece
-        start = self.get_player(symbol).get_leave_waiting_position()
-        occupied_by = self.get_space_occupier(start)
-        res.append(occupied_by != symbol)
-
-        return np.all(np.array(res))
-
     def get_space_occupier(self, position):
         """
         Get public symbol of occupier of board space position given, can be
@@ -508,24 +462,6 @@ class Game:
 
         end_blocked = move.symbol == end_occupied_by
         return start_occupied and not end_blocked
-
-    def get_symbol_space_array(self, symbol):
-        """
-        Parameters
-        ----------
-        symbol : string
-            Must be one of player symbols
-
-        Returns
-        -------
-        symbol_positions : numpy.array
-            1-d array of game board space indices where symbol has pieces
-        """
-        private_symbol = self.board.get_private_symbol(symbol)
-        spaces_array = self.get_spaces_array()
-        symbol_positions = np.where(spaces_array == private_symbol)[0]
-
-        return symbol_positions
 
     def _is_space_advance_move(self, symbol, roll, start):
         """
@@ -561,22 +497,6 @@ class Game:
         private_symbol = self.board.get_private_symbol(symbol)
         return self.get_spaces_array()[start] == private_symbol
 
-    # Space to home move methods
-    def space_to_home_validator(self, move):
-        end = self.get_space_to_home_position(
-            move.symbol, move.roll, move.start
-        )
-        if not self._position_within_home(end):
-            # Return to avoid index error if end is beyond home spaces
-            return False
-
-        is_space_to_home = self._is_space_to_home_move(
-            move.symbol, move.roll, move.start
-        )
-        end_not_occupied = self._home_position_unoccupied(move.symbol, end)
-
-        return is_space_to_home and end_not_occupied
-
     def get_space_to_home_position(self, symbol, roll, start):
         """Get end position of space to home move, sans validity checks"""
         zeroed_start = self.get_zeroed_position(symbol, start)
@@ -599,7 +519,8 @@ class Game:
         -------
          : Boolean
         """
-        return not self._is_space_advance_move(symbol, roll, start)
+        """TODO: Implement this function"""
+        pass
 
     def _home_position_unoccupied(self, symbol, position):
         return self.get_symbol_home_array(symbol)[position] == -1
@@ -696,11 +617,8 @@ class Game:
         self.set_space_array(move.symbol, move.start + move.roll)
 
     def _space_to_home_updater(self, move):
-        self.set_space_array(EMPTY_SYMBOL, move.start)
-        end = self.get_space_to_home_position(
-            move.symbol, move.roll, move.start
-        )
-        self.set_homes_array(move.symbol, end)
+        """TODO: Implement this function"""
+        pass
 
     def _return_to_waiting_updater(self, move):
         """
@@ -709,5 +627,7 @@ class Game:
         """
         pre_return_waiting_counts = self.get_symbol_waiting_count(move.symbol)
         self.set_waiting_count_array(
+            move.symbol, pre_return_waiting_counts + 1
+        )
             move.symbol, pre_return_waiting_counts + 1
         )
