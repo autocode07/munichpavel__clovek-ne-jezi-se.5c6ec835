@@ -132,8 +132,7 @@ class Move:
 
     @kind.validator
     def check_kind(self, attribute, value):
-        if value not in self.kinds:
-            raise ValueError(f'Move kind must be a member of {self.kinds}')
+        pass
 
 
 @attr.s
