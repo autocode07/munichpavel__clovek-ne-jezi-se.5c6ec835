@@ -411,8 +411,8 @@ class Game:
         if kind == 'leave_waiting':
             position = self.get_player(symbol).get_leave_waiting_position()
         elif (
-            kind == 'space_advance' and
-            self._is_space_advance_move(symbol, roll, start)
+            self._is_space_advance_move(symbol, roll, start) and
+            kind == 'space_advance'
         ):
             position = roll + start
         else:  # No other move kinds can send pieces back to waiting
