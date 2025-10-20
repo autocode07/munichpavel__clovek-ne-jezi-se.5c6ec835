@@ -23,14 +23,14 @@ class Board:
     allowable moves, e.g. if player A's waiting area has count 0,
     then she may not move a new symbol onto the main board.
     """
-    def __init__(self, section_length, player_symbols=('1', '2', '3', '4')):
-        self.section_length = section_length
-        self.player_symbols = player_symbols
 
-    def initialize(self):
-        self.setup_spaces()
-        self.setup_homes()
-        self.setup_waiting_count()
+    def setup_homes(self):
+        """Each player's home base consisting of 4 spots"""
+        res = {}
+        for symbol in self.player_symbols:
+            res[symbol] = PIECES_PER_PLAYER * [EMPTY_SYMBOL]
+
+        self.homes = res
 
     def setup_spaces(self):
 
@@ -46,21 +46,9 @@ class Board:
         self.spaces = (
             len(self.player_symbols) * self.section_length * [EMPTY_SYMBOL]
         )
-
-    def setup_homes(self):
-        """Each player's home base consisting of 4 spots"""
-        res = {}
-        for symbol in self.player_symbols:
-            res[symbol] = PIECES_PER_PLAYER * [EMPTY_SYMBOL]
-
-        self.homes = res
-
-    def setup_waiting_count(self):
-        res = {}
-        for symbol in self.player_symbols:
-            res[symbol] = PIECES_PER_PLAYER
-
-        self.waiting_count = res
+    def __init__(self, section_length, player_symbols=('1', '2', '3', '4')):
+        self.section_length = section_length
+        self.player_symbols = player_symbols
 
     def get_private_symbol(self, public_symbol):
         if public_symbol == EMPTY_SYMBOL:
@@ -68,11 +56,17 @@ class Board:
         else:
             return self.player_symbols.index(public_symbol)
 
-    def get_public_symbol(self, private_symbol):
-        if private_symbol == -1:
-            return EMPTY_SYMBOL
-        else:
-            return self.player_symbols[private_symbol]
+    def initialize(self):
+        self.setup_spaces()
+        self.setup_homes()
+        self.setup_waiting_count()
+
+    def setup_waiting_count(self):
+        res = {}
+        for symbol in self.player_symbols:
+            res[symbol] = PIECES_PER_PLAYER
+
+        self.waiting_count = res
 
     def __repr__(self):
         """Show board and players"""
@@ -107,6 +101,12 @@ class Board:
             raise NotImplementedError(
                 'Board representation only for 16 space main board'
             )
+
+    def get_public_symbol(self, private_symbol):
+        if private_symbol == -1:
+            return EMPTY_SYMBOL
+        else:
+            return self.player_symbols[private_symbol]
 
 
 def check_start(self, attribute, value):
