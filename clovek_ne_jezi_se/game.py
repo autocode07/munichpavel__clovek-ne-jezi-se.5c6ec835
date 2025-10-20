@@ -44,7 +44,7 @@ class Board:
             raise ValueError('Sections must have even length')
 
         self.spaces = (
-            len(self.player_symbols) * self.section_length * [EMPTY_SYMBOL]
+            len(self.player_symbols) * [EMPTY_SYMBOL]
         )
 
     def setup_homes(self):
