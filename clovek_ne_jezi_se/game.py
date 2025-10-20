@@ -609,7 +609,8 @@ class Game:
 
     # Home advance move methods
     def home_advance_validator(self, move):
-        return self._home_advance_is_valid(move.symbol, move.roll, move.start)
+        """TODO: Implement this function"""
+        pass
 
     def _home_advance_is_valid(self, symbol, roll, start):
         """
