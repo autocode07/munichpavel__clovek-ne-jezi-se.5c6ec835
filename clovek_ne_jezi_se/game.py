@@ -304,11 +304,7 @@ class Game:
         res = []
         starts = self.get_move_starts(symbol, kind)
         for start in starts:
-            try:
-                move = self.move_factory(symbol, kind, roll, start)
-                res += move
-            except ValueError:
-                continue
+            pass
 
         return res
 
