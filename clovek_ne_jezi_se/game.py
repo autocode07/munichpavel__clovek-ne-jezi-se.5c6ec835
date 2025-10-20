@@ -469,9 +469,9 @@ class Game:
 
         # Check if still symbol pieces in waiting area
         if self._waiting_count[private_symbol] > 0:
-            res.append(True)
-        else:
             res.append(False)
+        else:
+            res.append(True)
 
         # Check if symbol's start position is occupied by own piece
         start = self.get_player(symbol).get_leave_waiting_position()
