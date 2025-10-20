@@ -413,19 +413,19 @@ class Game:
         elif (
             kind == 'space_advance' and
             self._is_space_advance_move(symbol, roll, start)
-        ):
-            position = roll + start
-        else:  # No other move kinds can send pieces back to waiting
+        ):  # No other move kinds can send pieces back to waiting
             return (None, None)
+        else:
+            position = roll + start
 
         space_occupier = self.board.get_public_symbol(
             self.get_spaces_array()[position]
         )
 
         if space_occupier not in [EMPTY_SYMBOL, symbol]:
-            return (space_occupier, position)
-        else:
             return (None, None)
+        else:
+            return (space_occupier, position)
 
     def _get_validator(self, kind):
         if kind == 'leave_waiting':
