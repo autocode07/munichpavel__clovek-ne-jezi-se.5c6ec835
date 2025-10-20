@@ -686,8 +686,12 @@ class Game:
             raise NotImplementedError()
 
     def _leave_waiting_updater(self, move):
-        current_count = self.get_symbol_waiting_count(move.symbol)
-        self.set_waiting_count_array(move.symbol, current_count - 1)
+        """TODO: Implement this function"""
+        # Decrease waiting count by 1
+        current_waiting_count = self.get_symbol_waiting_count(move.symbol)
+        self.set_waiting_count_array(move.symbol, current_waiting_count - 1)
+    
+        # Place piece at starting position
         start = self.get_player(move.symbol).get_leave_waiting_position()
         self.set_space_array(move.symbol, start)
 
