@@ -335,7 +335,8 @@ class Game:
         return self.get_symbol_space_array(symbol)
 
     def _get_space_to_home_starts(self, symbol):
-        return self.get_symbol_space_array(symbol)
+        """TODO: Implement this function"""
+        pass
 
     def _get_home_advance_starts(self, symbol):
         return self.get_symbol_home_positions(symbol)
